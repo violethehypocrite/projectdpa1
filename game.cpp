@@ -190,3 +190,36 @@ for (int r = 0; r < 4; ++r) {
                 view[gy][gx] = current_.colorId();
         }
     }
+
+mvaddstr(0, 2, "===== TETRIS =====");
+
+const int right = BOARD_LEFT + 2 * Board::WIDTH + 1;
+    const int bottom = BOARD_TOP + Board::HEIGHT + 1;
+    mvaddch(BOARD_TOP, BOARD_LEFT, ACS_ULCORNER);
+    mvaddch(BOARD_TOP, right, ACS_URCORNER);
+    mvaddch(bottom, BOARD_LEFT, ACS_LLCORNER);
+    mvaddch(bottom, right, ACS_LRCORNER);
+    for (int x = BOARD_LEFT + 1; x < right; ++x) {
+        mvaddch(BOARD_TOP, x, ACS_HLINE);
+        mvaddch(bottom, x, ACS_HLINE);
+    }
+    for (int y = BOARD_TOP + 1; y < bottom; ++y) {
+        mvaddch(y, BOARD_LEFT, ACS_VLINE);
+        mvaddch(y, right, ACS_VLINE);
+    }
+
+for (int r = 0; r < Board::HEIGHT; ++r)
+        for (int c = 0; c < Board::WIDTH; ++c)
+            drawCell(BOARD_TOP + 1 + r, BOARD_LEFT + 1 + 2 * c, view[r][c]);
+
+const int y0 = BOARD_TOP + 1;
+    mvprintw(y0 + 1, INFO_X, "Skor     : %d", score_);
+    mvprintw(y0 + 2, INFO_X, "Garis    : %d", lines_);
+    mvprintw(y0 + 3, INFO_X, "Level    : %d", level_);
+
+mvaddstr(y0 + 5, INFO_X, "Berikutnya:");
+    for (int r = 0; r < 4; ++r)
+        for (int c = 0; c < 4; ++c)
+            if (next_.isBlock(r, c))
+                drawCell(y0 + 6 + r, INFO_X + 2 + 2 * c, next_.colorId());
+
