@@ -151,7 +151,7 @@ void Game::lockCurrentPiece() {
         static const int POINTS[5] = {0, 100, 300, 500, 800};
         score_ += POINTS[cleared] * level_;
         lines_ += cleared;
-        level_ = lines_ / 10 + 1;  
+        level_ = lines_ / 5 + 1;  
     }
     spawnPiece();
 }
